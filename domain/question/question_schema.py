@@ -26,3 +26,6 @@ class QuestionList(BaseModel):
     # 변수명: 자료형 = 기본값
     question_list: list[Question] = []
 
+class QuestionUpdate(QuestionCreate):
+    question_id: int
+

@@ -123,22 +123,22 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     try:
         # 2. JWT 토큰 검증 및 데이터 추출
         # oauth2_scheme은 OAuth2PasswordBearer로 생성한 객체이다.
-        # Authorization 헤더의 bearer 토큰을 자동을 추출하여
+        # Authorization 헤더의 Bearer 토큰을 자동으로 추출하여
         # token 매개변수에 전달한다.
         #
         # OAuth2PasswordBearer(tokenUrl="/api/user/login")
-        # tokenUrl을 토큰을 발급받는 로그인 API의 URL을 의미한다.
+        # tokenUrl은 토큰을 발급받는 로그인 API의 URL을 의미한다.
         #
         # jwt.decode()는 SECRET_KEY와 ALGORITHM을 이용하여
         # JWT의 서명과 만료 시간 등을 검증하고 payload를 추출한다.
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        # 3. JWTㅡ이 sub(Subject) 항목에서 사용자명 추출
+        # 3. JWT의 sub(Subject) 항목에서 사용자명 추출
         username: str = payload.get("sub")
         # 사용자명이 없으면 인증 실패
         if username is None:
             raise credentials_exception
 
-    # JWT가 만료되었거나 서명이 올바르지 앟은 경우 등
+    # JWT가 만료되었거나 서명이 올바르지 않은 경우 등
     except JWTError:
         raise credentials_exception
     else:

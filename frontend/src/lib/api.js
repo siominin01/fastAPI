@@ -31,13 +31,13 @@ const fastapi = (operation, url, params, success_callback, failure_callback) => 
         }
     }
 
-    // 스토어 변수의 값을 읽으려면 get 함수를 사용해야 하고
-    // 아래 fatch API에서 처럼 값을 저장할때는 acess_token.set처럼 set 함수를 사용
-    const _access_token = get(access_token)
-    if (_access_token) { // acess_token에 값ㅇ디 있을 경우에 HTTP 헤더에 Authorization 항목을 추가
+    // 스토어 변수의 값을 읽으려면 get 함수를 사용해야 하고 
+    // 아래 fetch API에서 처럼 값을 저장할때는 access_token.set처럼 set 함수를 사용
+    const _access_token = get(access_token) 
+    if (_access_token) { // access_token에 값이 있을 경우에 HTTP 헤더에 Authorization 항목을 추가
         options.headers["Authorization"] = "Bearer " + _access_token
-        // Authorization 헤더 항목의 값은 "Bearer" 문자열에 띄어쓰기 한 후에 엑세스 토큰ㅇ르 더하여 만들어야 함
-    }
+        // Authorization 헤더 항목의 값은 "Bearer" 문자열에 띄어쓰기 한 후에 액세스 토큰을 더하여 만들어야 함
+    }    
 
     if (method !== 'get') { 
         options['body'] = body
@@ -56,14 +56,14 @@ const fastapi = (operation, url, params, success_callback, failure_callback) => 
                     if(response.status >= 200 && response.status < 300) {  // 200 ~ 299
                         if(success_callback) { 
                             success_callback(json)
-                        }
-                    // 알림 메세지를 보여주고 로그인 화면으로 이동 그리고 사용자 정보도 모두 초기화
+                        } 
+                    // 알림 메시지를 보여주고 로그인 화면으로 이동 그리고 사용자 정보도 모두 초기화
                     } else if(operation !== 'login' && response.status === 401) { // token time out
-                        access_token.set('')
-                        username.set('')
+                        access_token.set('') 
+                        username.set('') 
                         is_login.set(false)
-                        alert("로그인이 필요합니다")
-                        push('/user-login')
+                        alert("로그인이 필요합니다.") 
+                        push('/user-login')                        
                     } else {
                         if (failure_callback) { 
                             failure_callback(json)
