@@ -9,9 +9,13 @@ from domain.user import user_router
 
 app = FastAPI()
 
+# 프론트엔드 접속 허용 주소
 origins = [
-    "http://127.0.0.1:5173",
     "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "https://www.example.com",
 ]
 app.add_middleware(
     CORSMiddleware,
