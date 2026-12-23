@@ -4,12 +4,12 @@
     import { link, push } from 'svelte-spa-router'
     import { is_login, username } from "../lib/store"
     import { marked } from 'marked'
-    import moment from 'moment/min/moment-with-locales'
+    import moment from 'moment/min/moment-with-locales' 
     moment.locale('ko')    
 
     export let params = {}
     //Detail 컴포넌트를 호출할때 전달한 파라미터 값을 읽으려면 다음과 같이 params 변수를 선언
-    let question_id = params.question_id 
+    let question_id = params.question_id
     let question = {answers:[], voter:[], content: ''} 
     let content = ""
     let error = {detail:[]}
@@ -88,7 +88,7 @@
                 }
             )
         }
-    }
+    }    
 
     function vote_answer(answer_id) {
         if(window.confirm('정말로 추천하시겠습니까?')) { 
@@ -133,7 +133,7 @@
                     on:click="{vote_question(question.id)}"> 
                     추천
                     <span class="badge rounded-pill bg-success">{ question.voter.length }</span>
-                </button>
+                </button>            
                 {#if question.user && $username === question.user.username} 
                     <a use:link href="/question-modify/{question.id}"
                         class="btn btn-sm btn-outline-secondary">수정</a> 
@@ -172,7 +172,7 @@
                     on:click="{vote_answer(answer.id)}">
                     추천
                     <span class="badge rounded-pill bg-success">{ answer.voter.length }</span>
-                </button> 
+                </button>              
                 {#if answer.user && $username === answer.user.username } 
                 <a use:link href="/answer-modify/{answer.id}"
                     class="btn btn-sm btn-outline-secondary">수정 </a> 

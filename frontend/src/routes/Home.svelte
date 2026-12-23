@@ -8,7 +8,7 @@
     let question_list = [] 
     let size = 10
     let total = 0
-    let kw = ''
+    let kw = ''    
     $: total_page = Math.ceil(total/size)    
 
     function get_question_list() { 
@@ -25,6 +25,8 @@
     }
     $:$page, $keyword, get_question_list()
 </script>
+
+<div class="container my-3">
     <div class="row my-3">
         <div class="col-6">
             <a use:link href="/question-create" 
@@ -39,8 +41,6 @@
             </div>
         </div>
     </div>
-<div class="container my-3">
-
     <table class="table">
         <thead>
         <tr class="text-center table-dark">

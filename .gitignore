@@ -11,9 +11,9 @@ dist-ssr
 *.local
 
 # SQLite 데이터베이스
-# *.db
-# *.sqlite3
-# myapi.db
+*.db
+*.sqlite3
+myapi.db
 
 # Python 캐시
 *.pyc
